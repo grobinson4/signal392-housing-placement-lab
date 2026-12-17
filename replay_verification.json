@@ -1,0 +1,27 @@
+{
+  "inventory_sha256": {
+    "baseline": "8b5e7fbebd8fc1051e86b1817efeabd80dd4131ccdd953c45df53f1853b0c511",
+    "rerun": "8b5e7fbebd8fc1051e86b1817efeabd80dd4131ccdd953c45df53f1853b0c511",
+    "match": true
+  },
+  "logical_output_sha256": {
+    "baseline": "3dcd61305b70b2c9ac5b4c5fa1c7c7beb2d0411abff0251190e825783cd9b94f",
+    "rerun": "3dcd61305b70b2c9ac5b4c5fa1c7c7beb2d0411abff0251190e825783cd9b94f",
+    "match": true
+  },
+  "oracle_full_order_mismatches": {
+    "baseline": 0,
+    "rerun": 0,
+    "match": true
+  },
+  "invariant_violations": {
+    "baseline": 0,
+    "rerun": 0,
+    "match": true
+  },
+  "challenge_tests_passed": {
+    "baseline": 17,
+    "rerun": 17,
+    "match": true
+  }
+}
