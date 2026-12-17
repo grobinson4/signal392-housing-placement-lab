@@ -1,0 +1,55 @@
+{
+  "seed": 392,
+  "clock": "synthetic minutes",
+  "rule_version": "demo-rules-2026-12-16-v1",
+  "environment": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "input_events": 1203,
+  "ingestion": {
+    "records": 1000,
+    "exact_replays": 100,
+    "conflicting_units": 1,
+    "invalid_events": 1
+  },
+  "ingestion_ms": 19.57,
+  "replay_order_invariant": true,
+  "households": 100,
+  "property_case_pairs": 100000,
+  "eligible_pairs": 4308,
+  "nonmatch_cases": 2,
+  "cases_with_candidates": 98,
+  "oracle_full_order_mismatches": 0,
+  "invariant_violations": 0,
+  "audit_hashes_verified": 100,
+  "challenge_tests_passed": 17,
+  "latency_ms_p50": 1.852,
+  "latency_ms_p95": 5.963,
+  "latency_ms_max": 14.974,
+  "batch_scans": 1000,
+  "batch_seconds": 1.761,
+  "batch_scans_per_second": 567.89,
+  "inventory_sha256": "8b5e7fbebd8fc1051e86b1817efeabd80dd4131ccdd953c45df53f1853b0c511",
+  "logical_output_sha256": "3dcd61305b70b2c9ac5b4c5fa1c7c7beb2d0411abff0251190e825783cd9b94f",
+  "reason_counts": {
+    "outside authorized incident": 32800,
+    "bedroom requirement not met": 35727,
+    "accessibility evidence absent/unknown": 21080,
+    "outside approved IA area": 11600,
+    "inspection evidence pending/failed": 39100,
+    "rent approval missing/exceeded": 34100,
+    "stale vacancy": 28000,
+    "direct lease program restriction": 17600,
+    "pet requirement not met": 6100,
+    "not vacant": 13200,
+    "accessible unit reserved": 25080
+  },
+  "limits": [
+    "No survivor data, live API access, computer vision, AI model, production PII, federal authorization, actual inspection or lease action.",
+    "Policy flags and synthetic distance scores are illustrative, not a FEMA determination.",
+    "No concurrent web load test or network/DB latency; one-process local in-memory scans. SQL oracle is separately implemented but not externally audited.",
+    "Recommendations can overlap; no exclusive holds or allocation optimization implemented. Human reviewers must authorize and revalidate before lease."
+  ]
+}
