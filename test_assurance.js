@@ -1,0 +1,22 @@
+'use strict';
+const assert=require('node:assert/strict'),A=require('./assurance'), E=require('./engine');
+const fs=require('node:fs'),vm=require('node:vm'); const ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync(__dirname+'/fixtures.js','utf8')+';globalThis.fixture=LAB_DATA;',ctx);
+const data=ctx.fixture, props=E.normalize(data), c=data.cases.find(x=>x.id==='H000'), target='U0990';let count=0; const results=[];
+function test(name,fn){fn();count++;results.push({name,pass:true});}
+for(const [id] of A.presets)test('Inspection '+id,()=>{let x=A.inspection(id),initial=A.inspect(x);assert.equal(initial.reviewed,false);assert.equal(initial.all,id==='complete');assert.equal(A.inspect(A.review(x)).reviewed,id==='complete')});
+test('Reviewer role enforced',()=>assert.equal(A.inspect(A.review(A.inspection('complete'),'landlord')).reviewed,false));
+test('Changed observation invalidates review',()=>{let x=A.review(A.inspection('complete'));x.records[1].value.width=35;assert.equal(A.inspect(x).reviewed,false)});
+test('Future inspection rejected',()=>{let x=A.inspection('complete');x.records[0].observedAt='2027-01-01';assert.equal(A.inspect(x).all,false)});
+test('Door depth outside selected rule blocks',()=>{let x=A.inspection('complete');x.records[1].value.depth=25;assert.equal(A.inspect(x).all,false)});
+test('Exact threshold passes',()=>{let x=A.inspection('complete');x.records[1].value={width:32,depth:24};x.records[2].value=36;x.records[3].value=60;x.records[4].value={width:30,length:60,entry:60};assert.equal(A.inspect(A.review(x)).reviewed,true)});
+test('Candidate re-entry only after review',()=>{const simulate=x=>E.run(props.map(p=>p.id===target?{...p,accessibility:A.inspect(x).reviewed?'verified':'unknown'}:p),c).candidates;let s=A.inspection('complete');assert.equal(simulate(s).length,13);assert.equal(simulate(A.review(s)).length,14);for(const [id] of A.presets.slice(1))assert.equal(simulate(A.review(A.inspection(id))).length,13)});
+const key='reso-demo:SIM-RESO-101';
+test('Normalize both shapes without asserting vacancy',()=>{let s=A.demoFeed();assert.equal(Object.keys(s.records).length,2);assert.equal(s.invalid,1);assert.equal(s.replays,1);assert.equal(s.older,1);assert.ok(Object.values(s.records).every(r=>A.gate(r)==='UNCONFIRMED'))});
+test('Schema and unknown source validation',()=>{let s=A.createFeed();A.ingest(s,'unapproved',{});A.ingest(s,'rentcast-demo',{id:'real-id'});assert.equal(s.invalid,2)});
+test('Authorized fictional confirmation and withdrawal',()=>{let s=A.demoFeed();A.confirm(s,key,true,'landlord');assert.equal(A.gate(s.records[key]),'UNCONFIRMED');A.confirm(s,key,true,'authorized_property_manager','2026-12-16T16:55:00Z');assert.equal(A.gate(s.records[key]),'VACANCY_CONFIRMED');A.confirm(s,key,false);assert.equal(A.gate(s.records[key]),'WITHDRAWN')});
+test('Same version conflict quarantines',()=>{let s=A.demoFeed();A.ingest(s,'reso-demo',{...A.feedSamples[0].event,ListPrice:1700});assert.equal(A.gate(s.records[key]),'QUARANTINED');A.confirm(s,key,true);assert.equal(A.gate(s.records[key]),'QUARANTINED')});
+test('Newer discovery expires prior authority',()=>{let s=A.demoFeed();A.confirm(s,key,true);A.ingest(s,'reso-demo',{...A.feedSamples[0].event,ModificationTimestamp:'2026-12-16T13:00:00Z'});assert.equal(A.gate(s.records[key]),'UNCONFIRMED')});
+test('Stale source confirmation ignored',()=>{let s=A.createFeed();A.ingest(s,'reso-demo',{...A.feedSamples[0].event,ModificationTimestamp:'2026-12-14T12:00:00Z'});A.confirm(s,key,true,'authorized_property_manager','2026-12-15T12:00:00Z');assert.equal(A.gate(s.records[key]),'STALE_OR_INVALID')});
+test('Conflicting authority updates quarantine',()=>{let s=A.demoFeed();A.confirm(s,key,true);A.confirm(s,key,false);assert.equal(A.gate(s.records[key]),'QUARANTINED')});
+test('Out-of-order authority cannot restore withdrawn unit',()=>{let s=A.demoFeed();A.confirm(s,key,true,'authorized_property_manager','2026-12-16T16:55:00Z');A.confirm(s,key,false);A.confirm(s,key,true,'authorized_property_manager','2026-12-16T16:58:00Z');assert.equal(A.gate(s.records[key]),'WITHDRAWN')});
+console.log(count+' assurance tests passed');fs.writeFileSync(__dirname+'/assurance_results.json',JSON.stringify({synthetic:true,date:'2026-12-16',tests:count,passed:count,results},null,2)+'\n');

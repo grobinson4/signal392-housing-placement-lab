@@ -1,0 +1,92 @@
+{
+  "synthetic": true,
+  "date": "2026-12-16",
+  "tests": 21,
+  "passed": 21,
+  "results": [
+    {
+      "name": "Inspection complete",
+      "pass": true
+    },
+    {
+      "name": "Inspection missing",
+      "pass": true
+    },
+    {
+      "name": "Inspection narrow",
+      "pass": true
+    },
+    {
+      "name": "Inspection stale",
+      "pass": true
+    },
+    {
+      "name": "Inspection conflict",
+      "pass": true
+    },
+    {
+      "name": "Inspection landlord",
+      "pass": true
+    },
+    {
+      "name": "Inspection revision",
+      "pass": true
+    },
+    {
+      "name": "Reviewer role enforced",
+      "pass": true
+    },
+    {
+      "name": "Changed observation invalidates review",
+      "pass": true
+    },
+    {
+      "name": "Future inspection rejected",
+      "pass": true
+    },
+    {
+      "name": "Door depth outside selected rule blocks",
+      "pass": true
+    },
+    {
+      "name": "Exact threshold passes",
+      "pass": true
+    },
+    {
+      "name": "Candidate re-entry only after review",
+      "pass": true
+    },
+    {
+      "name": "Normalize both shapes without asserting vacancy",
+      "pass": true
+    },
+    {
+      "name": "Schema and unknown source validation",
+      "pass": true
+    },
+    {
+      "name": "Authorized fictional confirmation and withdrawal",
+      "pass": true
+    },
+    {
+      "name": "Same version conflict quarantines",
+      "pass": true
+    },
+    {
+      "name": "Newer discovery expires prior authority",
+      "pass": true
+    },
+    {
+      "name": "Stale source confirmation ignored",
+      "pass": true
+    },
+    {
+      "name": "Conflicting authority updates quarantine",
+      "pass": true
+    },
+    {
+      "name": "Out-of-order authority cannot restore withdrawn unit",
+      "pass": true
+    }
+  ]
+}
